@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>SafeDriveMover-Setup</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <Product>SafeDriveMover Installer</Product>
+    <Company>SafeDriveMover</Company>
+    <Description>Installer and Uninstaller for SafeDriveMover</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Assets\app.ico" />
+    <EmbeddedResource Include="Payload\SafeDriveMoverPayload.zip" LogicalName="SafeDriveMoverPayload.zip" Condition="Exists('Payload\SafeDriveMoverPayload.zip')" />
+  </ItemGroup>
+</Project>

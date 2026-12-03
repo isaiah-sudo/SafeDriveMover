@@ -1,0 +1,17 @@
+# .NET / Visual Studio
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.suo
+*.pdb
+TestResults/
+
+# Build & Release Outputs
+build/
+dist/
+src/SafeDriveMover.Installer/Payload/
+
+# OS Files
+.DS_Store
+Thumbs.db

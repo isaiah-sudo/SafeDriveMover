@@ -1,0 +1,54 @@
+<Window x:Class="SafeDriveMover.App.Dialogs.MoveProgressDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SafeMove in Progress"
+        Width="640" Height="390"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Closing="Window_Closing"
+        Style="{StaticResource AppWindowStyle}"
+        Icon="/Assets/app.ico">
+    <Grid Margin="22">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,14">
+            <TextBlock x:Name="TitleText" Text="Relocating Safely..." FontSize="19" FontWeight="Bold"/>
+            <TextBlock x:Name="BatchText" Text="Item 1 of 1" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,3,0,0"/>
+        </StackPanel>
+
+        <Border Grid.Row="1" Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+            <StackPanel>
+                <Grid Margin="0,0,0,6">
+                    <TextBlock x:Name="StageText" Text="Pre-Flight" FontWeight="SemiBold" Foreground="{StaticResource AccentBlueBrush}"/>
+                    <TextBlock x:Name="SpeedText" Text="" HorizontalAlignment="Right" Foreground="{StaticResource TextSecondaryBrush}"/>
+                </Grid>
+                <ProgressBar x:Name="StageProgressBar" Height="10" Minimum="0" Maximum="100" Value="0"/>
+                <TextBlock x:Name="CurrentFileText" Text="Preparing..." Foreground="{StaticResource TextSecondaryBrush}" FontSize="11.5" TextTrimming="CharacterEllipsis" Margin="0,8,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="2" Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+            <StackPanel>
+                <Grid Margin="0,0,0,6">
+                    <TextBlock Text="Overall Progress" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="OverallPctText" Text="0%" HorizontalAlignment="Right" Foreground="{StaticResource TextSecondaryBrush}"/>
+                </Grid>
+                <ProgressBar x:Name="OverallProgressBar" Height="10" Minimum="0" Maximum="100" Value="0" Foreground="{StaticResource SafeGreenBrush}"/>
+                <TextBlock x:Name="StatusMessageText" Text="Starting..." Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" Margin="0,8,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <TextBlock Grid.Row="3" Text="Safety guarantee: Original files on C: are never removed until 100% copy &amp; SHA-256 verification succeed."
+                   Foreground="{StaticResource TextSecondaryBrush}" FontSize="11.5" TextWrapping="Wrap" VerticalAlignment="Center"/>
+
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button x:Name="CancelBtn" Content="Cancel Safely (Rollback)" Style="{StaticResource SecondaryButtonStyle}" Click="CancelBtn_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>SafeDriveMover</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <Product>SafeDriveMover</Product>
+    <Company>SafeDriveMover</Company>
+    <Description>Safely relocate programs, games, and large files off C: using NTFS Junctions and SHA-256 verification.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SafeDriveMover.Core\SafeDriveMover.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Assets\app.ico" />
+  </ItemGroup>
+</Project>
